@@ -68,8 +68,8 @@ export default function Performance() {
   async function loadRecords() {
     try {
       const r = await performanceApi.list(
-        filterStudentId ? Number(filterStudentId) : undefined,
-        filterClassId ? Number(filterClassId) : undefined
+        filterStudentId && filterStudentId !== "all" ? Number(filterStudentId) : undefined,
+        filterClassId && filterClassId !== "all" ? Number(filterClassId) : undefined
       );
       setRecords(r);
     } catch (err) {
@@ -194,6 +194,7 @@ export default function Performance() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="all">All Students</SelectItem>
+                      {/* Selecting 'all' resets the filter */}
                       {students.map((s) => (
                         <SelectItem key={s.id} value={String(s.id)}>
                           {s.first_name} {s.last_name}
@@ -210,6 +211,7 @@ export default function Performance() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="all">All Classes</SelectItem>
+                      {/* Selecting 'all' resets the filter */}
                       {classes.map((c) => (
                         <SelectItem key={c.id} value={String(c.id)}>
                           {c.name}
