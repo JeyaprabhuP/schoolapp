@@ -1,0 +1,7 @@
+from app.models.student import Student
+from app.models.teacher import Teacher
+from app.models.class_model import Class
+from app.models.attendance import Attendance
+from app.models.performance import Performance
+
+__all__ = ["Student", "Teacher", "Class", "Attendance", "Performance"]
